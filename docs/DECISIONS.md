@@ -134,3 +134,12 @@ Durable decisions are recorded here. Proposed changes that materially affect UX,
 - **Facts:** Owner-confirmed positioning/background/education, four technology Experience entries, product roles/dates/team boundaries and honest AI-assisted Portfolio attribution. Dentistry belongs About/Education; KGanimation/KOL is one record; freelance stays minimal. Evidence/omissions: CANONICAL_CONTENT.md.
 - **Claims:** Healthy is an almost-complete unlaunched MVP with test participants, not traction. Pnlwise technical implementation is source-backed, not revenue/customers/Live payment readiness. Screenshot counts/sample P&L and targets never become metrics. Lab stays concepts. Private/unknown/future facts are not public payloads.
 - **Boundary:** Preserve D-015 visual baseline; copy-only USER NEEDS avoids implied adoption. No Neon/Hub/Work/3D/Contact design/behavior changes, dependencies, CMS/database/auth/analytics/agent/bot/provider or indexing activation. Cases ready for owner editorial review, not launch-certified. STOP after QA/memory/Git delivery.
+
+## D-017 — Bounded design refinement, real responsive project evidence
+
+- **Date:** 2026-12-23
+- **Status:** Owner explicitly authorized bounded visual/functional polish of the established portfolio, superseding D-015's visual freeze only for this work.
+- **Decision:** Retain the near-black palette, type, global native-scroll composition, Hub, Contact, and one persistent Work scene. Keep the continuous neon path clear of the main heading, soften its origin, use arc-length sampling cached at geometry changes, and preserve reduced-motion/static fallback. Scale the visible device subtly without changing layout geometry.
+- **Devices:** Own procedural MacBook, landscape tablet and portrait phone frames; actual per-device project screenshots only. Pnlwise and Portfolio have verified adaptations; Healthy remains desktop-only until real assets are available. No generated project UI, missing-asset disguise or fabricated achievements.
+- **Lab:** Keep concepts distinct from shipped products; native details expose one exploratory question and navigation buttons reflect scroll boundaries.
+- **Release boundary:** No production publication, CMS, new runtime packages or indexing; separate candidate branch and local preview for owner review.

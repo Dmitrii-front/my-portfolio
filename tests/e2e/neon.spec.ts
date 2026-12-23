@@ -95,7 +95,7 @@ test("Neon separates scroll tracks, foreground alpha and localized glow", async 
 		expect(bloomLength).toBeLessThan(401);
 		await expect(page.locator(".neon-progress")).toHaveCSS(
 			"stroke-width",
-			"1.2px",
+			"1.6px",
 		);
 		await expect(page.locator(".neon-path")).toHaveAttribute(
 			"aria-hidden",

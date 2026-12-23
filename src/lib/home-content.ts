@@ -14,6 +14,10 @@ export const labExperiments = [
 			en: "Exploring payment flows and local integrations.",
 			ru: "Исследование платёжных сценариев и локальных интеграций.",
 		},
+		question: {
+			en: "How can a local payment flow stay understandable when something fails?",
+			ru: "Как сделать локальную оплату понятной даже при сбое?",
+		},
 	},
 	{
 		id: "agent",
@@ -22,6 +26,10 @@ export const labExperiments = [
 		description: {
 			en: "Exploring a scoped assistant for portfolio content.",
 			ru: "Идея помощника с ограниченными правами для контента портфолио.",
+		},
+		question: {
+			en: "Which content can an agent safely update, and which decisions belong to the owner?",
+			ru: "Что агент может обновлять безопасно, а какие решения остаются за владельцем?",
 		},
 	},
 	{
@@ -32,6 +40,10 @@ export const labExperiments = [
 			en: "Exploring structured data extraction from documents.",
 			ru: "Исследование извлечения структурированных данных из документов.",
 		},
+		question: {
+			en: "How can uncertain extracted values remain visible and reviewable?",
+			ru: "Как оставить неоднозначные извлечённые данные видимыми для проверки?",
+		},
 	},
 	{
 		id: "bot",
@@ -40,6 +52,10 @@ export const labExperiments = [
 		description: {
 			en: "Exploring useful conversational workflows.",
 			ru: "Исследование полезных сценариев в диалоговом интерфейсе.",
+		},
+		question: {
+			en: "Which tasks are genuinely easier in a conversation than a web interface?",
+			ru: "Какие задачи действительно проще решить в диалоге, чем через сайт?",
 		},
 	},
 ] as const;

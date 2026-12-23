@@ -1,5 +1,11 @@
 # Audited project imagery
 
+## Current responsive evidence — 2026-12-23
+
+The historical October audit below remains for provenance. Current availability is **7 of 9** genuine project/device combinations: Pnlwise and Portfolio have MacBook, iPad and iPhone; Healthy remains MacBook-only. Four source PNGs are browser captures of the real public Home route from the isolated Pnlwise source at `18bd76e11e9d7082917c6945a2b3fcc958594d8b` and the Portfolio baseline at `fc0fa0529a04728d1fdc6fc1c98e4ef81039b1b2`. Tablet: 1024×768 CSS px / DPR 1.5 (1536×1152); phone: 390×844 / DPR 2 (780×1688). Chrome, reduced motion, no private data, no browser chrome, no Pnlwise payment or account activity. Sample report is identified as such. Visually reviewed.
+
+`node scripts/responsive-assets.mjs` verifies SHA-256, pixel sizes and produces ten WebP derivatives without enlargement. The source mapping and widths are independent of device selection, used by both CSS fallback and WebGL. Existing desktop source images are unchanged.
+
 **Audit date:** 2026-10-06. Source archive: `/Users/macos/Desktop/screenshots` (outside Git).
 
 ## Scope and selection

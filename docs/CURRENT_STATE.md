@@ -1,5 +1,12 @@
 # Current State
 
+## 2026-12-23 — bounded visual refinement (D-017)
+
+- Candidate branch: `miri/portfolio-2026-12-23`. Original dark design, one native sticky scene, Hub and Contact retained. Three real procedural device geometries (MacBook/iPad/iPhone), subtle viewport-focused growth, accessible selectors, no layout shift; seven real screen variants (Healthy desktop-only).
+- Continuous neon uses cached SVG arc samples and scroll-aligned distance; softened origin, broad interior path, bounded glow tiles. Lab retains concept labels, expands a bilingual exploratory question and disables unavailable navigation.
+- Fresh local `npm run check`: no lint warnings, strict types, 35 unit tests, 23 routes. Final Chrome browser suite: 58 pass / 41 profile skips; two added scenarios across profiles: 4 pass / 2 profile skips. Total 62 passed, 43 intentional profile skips, zero failures. Actual MacBook/tablet/phone textures visually checked in one canvas, phone fully framed; focus scale and reduced motion verified. Home CLS 0 at 375/768/1440 px, no external requests in browser test. Public main/site and noindex unchanged.
+- Local preview: `http://127.0.0.1:3218/ru` or `/en` while running. No public deployment. Owner to review visual candidate and case text; actual physical-device checks and release approval remain.
+
 ## 2026-12-23 — local release-readiness review
 
 - Local `main`, tracked `origin/main` and actual GitHub `main` initially matched `2bb72ac427eadea5d31a64adeafab2bde47bf83f`; the public repository and GitHub profile are reachable. Telegram returned HTTP 200; LinkedIn returned HTTP 999 (anti-automated access), so destination still needs human checking. Email format/owner-confirmed address is retained; delivery was not tested.

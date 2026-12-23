@@ -11,6 +11,7 @@ import {
 	Object3D,
 } from "three";
 import { sceneDpr } from "@/lib/scene-quality";
+import { screenWidthFor } from "@/lib/project-screens";
 import {
 	SceneLifecycle,
 	useScenePointer,
@@ -43,16 +44,20 @@ function ScreenTexture({
 	texture,
 	aspect,
 	visible,
+	maxWidth = 6.12,
+	maxHeight = 3.54,
 }: {
 	texture: Texture;
 	aspect: number;
 	visible: boolean;
+	maxWidth?: number;
+	maxHeight?: number;
 }) {
 	const previous = useRef(texture);
 	const material = useRef<MeshBasicMaterial>(null);
 	const start = useRef(0);
 	const { invalidate } = useThree();
-	const screenWidth = Math.min(6.12, 3.54 * aspect);
+	const screenWidth = Math.min(maxWidth, maxHeight * aspect);
 	useEffect(() => {
 		if (material.current) material.current.map = texture;
 		start.current = performance.now();
@@ -183,20 +188,111 @@ function Laptop({ texture, ...props }: SceneProps & { texture: Texture }) {
 	);
 }
 
+/** Procedural tablet and phone frames, with actual responsive UI contained in the glass. */
+function Slate({ texture, ...props }: SceneProps & { texture: Texture }) {
+	const group = useRef<Group>(null);
+	const pointer = useScenePointer(props.host, props.quality === "high");
+	const { viewport, invalidate } = useThree();
+	const phone = props.device === "iPhone";
+	const width = phone ? 2.52 : 5.45,
+		height = phone ? 5.3 : 4.15;
+	const radius = phone ? 0.16 : 0.1;
+	const scale =
+		Math.min(
+			viewport.width / (width + 0.75),
+			viewport.height / (height + (phone ? 1.15 : 0.7)),
+		) * (phone ? 1.04 : 1.02);
+	useFrame(() => {
+		if (!group.current || !props.visible) return;
+		const x = -0.05 + pointer.current.y * 0.04,
+			y = -0.13 + pointer.current.x * 0.08;
+		group.current.rotation.x += (x - group.current.rotation.x) * 0.14;
+		group.current.rotation.y += (y - group.current.rotation.y) * 0.14;
+		if (
+			Math.abs(x - group.current.rotation.x) +
+				Math.abs(y - group.current.rotation.y) >
+			0.0003
+		)
+			invalidate();
+	});
+	return (
+		<group
+			ref={group}
+			scale={scale}
+			rotation={[-0.05, -0.13, 0]}
+			position={[0, -0.02, 0]}
+		>
+			<RoundedBox args={[width, height, 0.13]} radius={radius} smoothness={5}>
+				<meshStandardMaterial
+					color="#656773"
+					metalness={0.8}
+					roughness={0.29}
+				/>
+			</RoundedBox>
+			<RoundedBox
+				position={[0, 0, 0.071]}
+				args={[width - 0.065, height - 0.065, 0.025]}
+				radius={radius * 0.9}
+				smoothness={5}
+			>
+				<meshStandardMaterial color="#08090c" roughness={0.35} />
+			</RoundedBox>
+			<group position={[0, 0, 0.04]}>
+				<ScreenTexture
+					texture={texture}
+					aspect={props.screen?.aspect ?? width / height}
+					visible={props.visible}
+					maxWidth={width - (phone ? 0.18 : 0.28)}
+					maxHeight={height - 0.28}
+				/>
+			</group>
+			<mesh position={[0, height / 2 - (phone ? 0.09 : 0.11), 0.096]}>
+				<circleGeometry args={[phone ? 0.025 : 0.02, 16]} />
+				<meshBasicMaterial color="#303643" />
+			</mesh>
+			{phone && (
+				<RoundedBox
+					args={[0.025, 0.62, 0.055]}
+					position={[width / 2, 0.7, 0]}
+					radius={0.012}
+					smoothness={2}
+				>
+					<meshStandardMaterial
+						color="#484a54"
+						roughness={0.35}
+						metalness={0.6}
+					/>
+				</RoundedBox>
+			)}
+		</group>
+	);
+}
+
 function DeviceContents(props: SceneProps) {
-	const [texture, setTexture] = useState<Texture>();
+	const [loaded, setLoaded] = useState<{
+		texture: Texture;
+		device: SceneProps["device"];
+		screen: SceneProps["screen"];
+	}>();
 	const cache = useRef(new Map<string, Texture>());
 	const alive = useRef(true);
 	const { invalidate, gl } = useThree();
 	const base = props.screen?.base;
-	const width = props.host.clientWidth < 500 ? 640 : 1280;
+	const width = props.screen
+		? screenWidthFor(
+				props.screen.widths,
+				props.host.clientWidth < 500 ? 640 : 1280,
+			)
+		: 640;
+	const screen = props.screen;
+	const device = props.device;
 	useEffect(() => {
 		if (!base) return;
 		let cancelled = false;
 		const url = `${base}-${width}.webp`;
 		const cached = cache.current.get(url);
 		if (cached) {
-			setTexture(cached);
+			setLoaded({ texture: cached, device, screen });
 			gl.domElement.dataset.texture = url;
 			invalidate();
 			return;
@@ -212,7 +308,7 @@ function DeviceContents(props: SceneProps) {
 				next.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
 				cache.current.set(url, next);
 				if (!cancelled) {
-					setTexture(next);
+					setLoaded({ texture: next, device, screen });
 					gl.domElement.dataset.texture = url;
 					invalidate();
 				}
@@ -225,7 +321,7 @@ function DeviceContents(props: SceneProps) {
 		return () => {
 			cancelled = true;
 		};
-	}, [base, width, invalidate, gl, props.onFailure]);
+	}, [base, width, invalidate, gl, props.onFailure, device, screen]);
 	useEffect(() => {
 		const textures = cache.current;
 		alive.current = true;
@@ -245,9 +341,23 @@ function DeviceContents(props: SceneProps) {
 				intensity={0.7}
 				color="#7aa7ff"
 			/>
-			{texture && (
+			{loaded && (
 				<>
-					<Laptop {...props} texture={texture} />
+					{loaded.device === "MacBook" ? (
+						<Laptop
+							{...props}
+							screen={loaded.screen}
+							device={loaded.device}
+							texture={loaded.texture}
+						/>
+					) : (
+						<Slate
+							{...props}
+							screen={loaded.screen}
+							device={loaded.device}
+							texture={loaded.texture}
+						/>
+					)}
 					<SceneLifecycle onReady={props.onReady} />
 				</>
 			)}

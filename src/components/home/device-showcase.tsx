@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Enhancement } from "@/components/three/enhancement";
 import type { ShowcaseDevice } from "@/lib/home-content";
-import { projectScreen } from "@/lib/project-screens";
+import {
+	projectScreen,
+	screenWidths,
+	screenWidthFor,
+} from "@/lib/project-screens";
 import type { projects } from "@/lib/projects";
 import type { SiteLocale } from "@/lib/site-config";
 
@@ -21,8 +25,10 @@ function VerifiedScreen({
 		return () => clearTimeout(timer);
 	}, [screen, loaded]);
 	const imageProps = (source: typeof screen) => ({
-		src: `${source.base}-1280.webp`,
-		srcSet: `${source.base}-640.webp 640w, ${source.base}-1280.webp 1280w, ${source.base}-1920.webp 1920w`,
+		src: `${source.base}-${screenWidthFor(screenWidths(source), 1280)}.webp`,
+		srcSet: screenWidths(source)
+			.map((width) => `${source.base}-${width}.webp ${width}w`)
+			.join(", "),
 		sizes:
 			"(min-width: 1200px) 704px, (min-width: 1024px) 56vw, (min-width: 768px) 90vw, 90vw",
 		width: source.width,
@@ -50,7 +56,7 @@ function VerifiedScreen({
 				onLoad={async (event) => {
 					const image = event.currentTarget;
 					await image.decode().catch(() => {});
-					if (image.getAttribute("src") === `${screen.base}-1280.webp`)
+					if (image.getAttribute("src") === imageProps(screen).src)
 						setLoaded(screen.base);
 				}}
 			/>
@@ -70,24 +76,43 @@ export function DeviceShowcase({
 	locale: SiteLocale;
 }) {
 	const screen = device ? projectScreen(project.slug, device) : undefined;
+	const sceneScreen = useMemo(
+		() =>
+			screen
+				? {
+						base: screen.base,
+						aspect: screen.width / screen.height,
+						widths: screenWidths(screen),
+					}
+				: undefined,
+		[screen],
+	);
 	const host = useRef<HTMLElement>(null);
+	const [focused, setFocused] = useState(false);
+	useEffect(() => {
+		const element = host.current;
+		if (!element) return;
+		const observer = new IntersectionObserver(
+			([entry]) => setFocused(entry.intersectionRatio >= 0.52),
+			{ threshold: [0.52] },
+		);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, []);
 	return (
 		<figure
 			ref={host}
 			className="device-showcase"
 			data-device={screen ? device : "fallback"}
 			data-project={project.slug}
+			data-focused={focused}
 			aria-label={screen ? `${project.title} / ${device}` : project.title}
 		>
 			<Enhancement
 				hostRef={host}
 				scene="device"
 				device={device}
-				screen={
-					screen && device === "MacBook"
-						? { base: screen.base, aspect: screen.width / screen.height }
-						: undefined
-				}
+				screen={sceneScreen}
 			/>
 			<div className={screen ? "device-body" : "project-fallback"}>
 				{screen && <div className="device-camera" aria-hidden="true" />}
@@ -96,7 +121,7 @@ export function DeviceShowcase({
 					data-real={Boolean(screen)}
 				>
 					{screen ? (
-						<VerifiedScreen screen={screen} locale={locale} />
+						<VerifiedScreen key={device} screen={screen} locale={locale} />
 					) : (
 						<>
 							<span className="eyebrow">{project.category[locale]}</span>

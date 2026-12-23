@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { neonJourney } from "@/lib/neon-geometry";
 import { neonGlowTiles } from "@/lib/neon-glow";
+import {
+	arcAtY,
+	pointAtArc,
+	sampleArc,
+	type ArcTable,
+} from "@/lib/neon-progress";
 
 const lightStops = [
 	{ offset: 0, color: [167, 139, 250] },
@@ -17,6 +23,8 @@ export function NeonPath() {
 		height: 100,
 		path: "",
 		profile: "mobile",
+		originY: 0,
+		endY: 100,
 		tiles: [] as ReturnType<typeof neonGlowTiles>,
 		trackTop: 0,
 		sceneHeight: 0,
@@ -27,7 +35,7 @@ export function NeonPath() {
 	const progress = useRef<SVGPathElement>(null);
 	const pulse = useRef<SVGSVGElement>(null);
 	const pulseLine = useRef<SVGPathElement>(null);
-	const pathLength = useRef(0);
+	const arc = useRef<ArcTable | null>(null);
 	const refresh = useRef(() => {});
 	useEffect(() => {
 		const home = document.getElementById("home-composition");
@@ -70,25 +78,22 @@ export function NeonPath() {
 								(pin.sceneHeight + pin.travel)
 						: cursor - pin.travel
 					: cursor;
-			const value = reduced.matches
-				? 1
-				: Math.max(
-						0,
-						Math.min(1, logicalCursor / (bounds.height - pin.travel)),
-					);
+			const table = arc.current;
+			if (!table?.length) return;
+			const position = reduced.matches
+				? table.length
+				: arcAtY(table, logicalCursor);
+			const value = position / table.length;
 			progress.current?.style.setProperty(
 				"stroke-dashoffset",
 				String(1 - value),
 			);
-			const line = progress.current,
-				energy = pulse.current,
-				length = pathLength.current;
-			if (!line || !energy || !length) return;
+			const energy = pulse.current;
+			if (!energy) return;
 			energy.style.opacity =
 				reduced.matches || value <= 0 || value >= 1 ? "0" : "1";
 			if (reduced.matches) return;
-			const position = value * length;
-			const center = line.getPointAtLength(position);
+			const center = pointAtArc(table, position);
 			const fraction = Math.max(
 				0,
 				Math.min(1, center.y / (bounds.height - pin.travel)),
@@ -113,9 +118,7 @@ export function NeonPath() {
 			pulseLine.current?.setAttribute(
 				"d",
 				Array.from({ length: 41 }, (_, index) => {
-					const p = line.getPointAtLength(
-						Math.max(0, Math.min(length, position + (index - 20) * 10)),
-					);
+					const p = pointAtArc(table, position + (index - 20) * 10);
 					return `${index ? "L" : "M"}${p.x - center.x} ${p.y - center.y}`;
 				}).join(" "),
 			);
@@ -132,8 +135,9 @@ export function NeonPath() {
 				c = fan.getBoundingClientRect();
 			// Global arc begins behind the upper Hub composition, never at PRODUCTS
 			// or as an extension of a local node connector.
-			const x = h.left + h.width * 0.62 - bounds.left,
-				y = Math.max(0, h.top - bounds.top - 60);
+			const x =
+					h.left + h.width * (bounds.width < 768 ? 0.78 : 0.62) - bounds.left,
+				y = Math.max(0, h.top - bounds.top - (bounds.width < 768 ? 16 : 60));
 			const dx = p.left + p.width / 2 - bounds.left;
 			const sticky = getComputedStyle(scene).position === "sticky";
 			const trackTop = v.top - bounds.top;
@@ -168,6 +172,8 @@ export function NeonPath() {
 				height: bounds.height - travel,
 				path: journey.path,
 				profile: journey.profile,
+				originY: y,
+				endY: cy,
 				tiles: neonGlowTiles(journey.curves),
 				trackTop,
 				sceneHeight: s.height,
@@ -207,9 +213,8 @@ export function NeonPath() {
 	useEffect(() => {
 		// React has committed the resized path before reading its new length.
 		// Refresh locally; never dispatch a synthetic scroll into project-selection logic.
-		pathLength.current = geometry.path
-			? (progress.current?.getTotalLength() ?? 0)
-			: 0;
+		arc.current =
+			geometry.path && progress.current ? sampleArc(progress.current) : null;
 		refresh.current();
 	}, [geometry.path]);
 	return (
@@ -226,15 +231,20 @@ export function NeonPath() {
 						id="journey-light"
 						gradientUnits="userSpaceOnUse"
 						x1="0"
-						y1="0"
+						y1={geometry.originY}
 						x2="0"
-						y2={geometry.height}
+						y2={geometry.endY}
 					>
-						{lightStops.map((stop) => (
+						{[
+							{ offset: 0, color: lightStops[0].color, opacity: 0 },
+							{ offset: 0.045, color: lightStops[0].color, opacity: 1 },
+							...lightStops.slice(1).map((stop) => ({ ...stop, opacity: 1 })),
+						].map((stop) => (
 							<stop
 								key={stop.offset}
 								offset={stop.offset}
 								stopColor={`rgb(${stop.color.join(" ")})`}
+								stopOpacity={stop.opacity}
 							/>
 						))}
 					</linearGradient>

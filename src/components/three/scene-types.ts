@@ -8,6 +8,6 @@ export type SceneProps = {
 	onFailure: () => void;
 	active?: string | null;
 	expanded?: boolean;
-	screen?: { base: string; aspect: number };
+	screen?: { base: string; aspect: number; widths: readonly number[] };
 	device?: ShowcaseDevice | null;
 };

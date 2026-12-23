@@ -149,14 +149,13 @@ test("verified device choices share one persistent presentation", async ({
 		"static",
 	);
 	await expect(surface).toHaveCount(1);
+	await expect(page.locator(".device-selector button")).toHaveText([
+		"MacBook",
+		"iPad",
+		"iPhone",
+	]);
+	await page.getByRole("button", { name: "MacBook", exact: true }).click();
 	await expect(surface).toHaveAttribute("data-device", "MacBook");
-	await expect(page.locator(".device-selector button")).toHaveText(["MacBook"]);
-	await expect(
-		page.getByRole("button", { name: "iPad", exact: true }),
-	).toHaveCount(0);
-	await expect(
-		page.getByRole("button", { name: "iPhone", exact: true }),
-	).toHaveCount(0);
 	await surface.evaluate((element) =>
 		element.setAttribute("data-persistent-test", "yes"),
 	);
@@ -174,7 +173,11 @@ test("verified device choices share one persistent presentation", async ({
 		.click();
 	await expect(surface).toHaveAttribute("data-project", "portfolio");
 	await expect(surface).toHaveAttribute("data-device", "MacBook");
-	await expect(page.locator(".device-selector button")).toHaveText(["MacBook"]);
+	await expect(page.locator(".device-selector button")).toHaveText([
+		"MacBook",
+		"iPad",
+		"iPhone",
+	]);
 	await expect(surface.locator(".device-body")).toHaveCount(1);
 	await expect(surface.getByRole("img")).toHaveAttribute(
 		"src",
@@ -380,10 +383,12 @@ test("short/tall viewports degrade cleanly and motion preference disables reveal
 			);
 			await expect(page.locator(".device-selector button")).toHaveText([
 				"MacBook",
+				"iPad",
+				"iPhone",
 			]);
 			await expect(page.locator(".device-showcase")).toHaveAttribute(
 				"data-device",
-				"MacBook",
+				width < 768 ? "iPhone" : width < 1200 ? "iPad" : "MacBook",
 			);
 			expect(
 				await page.evaluate(
@@ -448,18 +453,13 @@ test("real screens preserve aspect ratio and missing devices are not offered", a
 				exact: true,
 			})
 			.click();
-		await expect(
-			page.getByRole("button", { name: "iPad", exact: true }),
-		).toHaveCount(0);
-		await expect(
-			page.getByRole("button", { name: "iPhone", exact: true }),
-		).toHaveCount(0);
 		await expect(scene).toHaveAttribute("data-project", slug);
-		{
-			await expect(page.locator(".device-selector button")).toHaveText([
-				"MacBook",
-			]);
-			await expect(scene).toHaveAttribute("data-device", "MacBook");
+		const available =
+			slug === "healthy" ? ["MacBook"] : ["MacBook", "iPad", "iPhone"];
+		await expect(page.locator(".device-selector button")).toHaveText(available);
+		for (const choice of available) {
+			await page.getByRole("button", { name: choice, exact: true }).click();
+			await expect(scene).toHaveAttribute("data-device", choice);
 			const image = scene.getByRole("img");
 			await expect(image).toBeVisible();
 			await expect
@@ -475,8 +475,16 @@ test("real screens preserve aspect ratio and missing devices are not offered", a
 				(element: HTMLImageElement) =>
 					element.naturalWidth / element.naturalHeight,
 			);
-			expect(ratio).toBeCloseTo(3454 / 1990, 2);
+			expect(ratio).toBeCloseTo(
+				choice === "MacBook"
+					? 3454 / 1990
+					: choice === "iPad"
+						? 1536 / 1152
+						: 780 / 1688,
+				2,
+			);
 		}
+		await page.getByRole("button", { name: "MacBook", exact: true }).click();
 		if (slug === "portfolio") {
 			await expect(scene.getByRole("img")).toHaveAttribute(
 				"src",
@@ -642,4 +650,45 @@ test("fresh Phase 4 review artifacts", async ({ page }, info) => {
 	await page.screenshot({ path: "artifacts/phase4/hub-active-1440.png" });
 	await page.locator(".hub-products").click();
 	await page.screenshot({ path: "artifacts/phase4/hub-expanded-1440.png" });
+});
+
+test("showcase grows subtly in view without shifting its layout and respects reduced motion", async ({
+	page,
+}, info) => {
+	test.skip(info.project.name !== "desktop");
+	await page.goto("/en");
+	const figure = page.locator(".device-showcase");
+	const body = figure.locator(".device-body");
+	await expect(figure).toHaveAttribute("data-focused", "false");
+	const initial = await figure.evaluate((el) => ({
+		width: el.clientWidth,
+		height: el.clientHeight,
+	}));
+	await figure.scrollIntoViewIfNeeded();
+	await expect(figure).toHaveAttribute("data-focused", "true");
+	await expect
+		.poll(() =>
+			body.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a),
+		)
+		.toBeCloseTo(1.045, 3);
+	expect(
+		await figure.evaluate((el) => ({
+			width: el.clientWidth,
+			height: el.clientHeight,
+		})),
+	).toEqual(initial);
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await expect(body).toHaveCSS("transform", "none");
+});
+
+test("Lab concept details disclose questions without inventing shipped features", async ({
+	page,
+}) => {
+	await page.goto("/en");
+	const details = page.locator(".lab-card details").first();
+	await details.locator("summary").click();
+	await expect(details).toHaveAttribute("open", "");
+	await expect(details.locator("p")).toContainText("local payment flow");
+	await details.locator("summary").click();
+	await expect(details).not.toHaveAttribute("open", "");
 });

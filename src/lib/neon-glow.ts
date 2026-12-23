@@ -8,8 +8,8 @@ export function neonGlowTiles(curves: NeonCurve[]) {
 		const xs = curve.map((p) => p.x),
 			ys = curve.map((p) => p.y);
 		if (
-			Math.max(...xs) - Math.min(...xs) <= 320 &&
-			Math.max(...ys) - Math.min(...ys) <= 320
+			Math.max(...xs) - Math.min(...xs) <= 296 &&
+			Math.max(...ys) - Math.min(...ys) <= 296
 		) {
 			pieces.push(curve);
 			return;
@@ -33,10 +33,10 @@ export function neonGlowTiles(curves: NeonCurve[]) {
 		const xs = [a.x, b.x, c.x, d.x],
 			ys = [a.y, b.y, c.y, d.y];
 		return {
-			x: Math.min(...xs) - 28,
-			y: Math.min(...ys) - 28,
-			width: Math.max(...xs) - Math.min(...xs) + 56,
-			height: Math.max(...ys) - Math.min(...ys) + 56,
+			x: Math.min(...xs) - 40,
+			y: Math.min(...ys) - 40,
+			width: Math.max(...xs) - Math.min(...xs) + 80,
+			height: Math.max(...ys) - Math.min(...ys) + 80,
 			path: `M${a.x} ${a.y} C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`,
 		};
 	});

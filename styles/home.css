@@ -15,10 +15,19 @@
 	box-shadow: none;
 	z-index: 2;
 }
-.product-hub:has(.scene-enhancement[data-state="ready"]) :where(.hub-node:hover) {
+.product-hub:has(.scene-enhancement[data-state="ready"])
+	:where(.hub-node:hover) {
 	transform: none;
 }
-.device-showcase:has(.scene-enhancement[data-state="ready"]) > :where(.device-body) {
+.device-showcase > .scene-enhancement {
+	transform: scale(1);
+	transform-origin: center;
+	transition:
+		transform 650ms var(--ease-out),
+		opacity var(--duration-normal) var(--ease-out);
+}
+.device-showcase:has(.scene-enhancement[data-state="ready"])
+	> :where(.device-body) {
 	opacity: 0;
 }
 .device-showcase[data-device="fallback"] > .scene-enhancement {
@@ -62,13 +71,13 @@
 }
 .neon-track {
 	stroke: url(#journey-light);
-	stroke-width: 1;
-	opacity: 0.28;
+	stroke-width: 1.35;
+	opacity: 0.3;
 }
 .neon-progress {
 	stroke: url(#journey-light);
-	stroke-width: 1.2;
-	opacity: 0.65;
+	stroke-width: 1.6;
+	opacity: 0.72;
 }
 .neon-glow-tile {
 	overflow: hidden;
@@ -78,12 +87,12 @@
 	stroke: url(#journey-light);
 }
 .neon-ambient {
-	stroke-width: 7;
-	opacity: 0.23;
+	stroke-width: 8;
+	opacity: 0.26;
 }
 .neon-inner {
-	stroke-width: 3.2;
-	opacity: 0.47;
+	stroke-width: 3.6;
+	opacity: 0.49;
 }
 .neon-energy {
 	opacity: 0;
@@ -369,7 +378,11 @@
 	transition:
 		width var(--duration-slow) var(--ease-out),
 		height var(--duration-slow) var(--ease-out),
-		border-radius var(--duration-slow) var(--ease-out);
+		border-radius var(--duration-slow) var(--ease-out),
+		transform 650ms var(--ease-out),
+		opacity var(--duration-normal) var(--ease-out);
+	transform: scale(1);
+	transform-origin: center;
 }
 .device-screen[data-real="true"] {
 	padding: 0;
@@ -465,9 +478,16 @@
 }
 .device-showcase[data-device="iPad"] .device-body {
 	width: min(92%, 370px);
-	height: 340px;
+	height: auto;
+	aspect-ratio: 1.31;
 	border-radius: 19px;
 	padding: 9px;
+}
+.device-showcase[data-device="iPad"] .device-camera {
+	width: 4px;
+	height: 4px;
+	left: calc(50% - 2px);
+	top: 3px;
 }
 .device-showcase[data-device="iPad"] .device-screen {
 	border-radius: 11px;
@@ -573,7 +593,7 @@
 	max-width: 16ch;
 	min-height: 3.25rem;
 }
-.lab-card > p:last-child {
+.lab-card > p:not(.eyebrow) {
 	margin-top: 1rem;
 	font-size: 0.875rem;
 	color: var(--color-muted);
@@ -752,7 +772,7 @@
 		width: 226px;
 	}
 	.device-showcase[data-device="iPad"] .device-body {
-		height: 420px;
+		height: auto;
 		width: min(96%, 450px);
 	}
 }
@@ -859,5 +879,88 @@
 	}
 	.contact-channel {
 		transition: none;
+	}
+}
+
+/* Enlarge the device itself, never the section or its scroll geometry. */
+.device-showcase[data-focused="true"] > .device-body,
+.device-showcase[data-focused="true"] > .scene-enhancement {
+	transform: scale(1.045);
+}
+.device-selector button {
+	gap: 0.45rem;
+	border: 1px solid transparent;
+	min-width: 44px;
+}
+.device-selector button[aria-pressed="true"] {
+	border-color: #34313e;
+}
+.device-selector button:focus-visible {
+	outline-offset: 3px;
+}
+.device-selector button svg {
+	width: 18px;
+	height: 18px;
+	flex: none;
+}
+@media (max-width: 767px) {
+	.device-showcase[data-focused="true"] > .device-body,
+	.device-showcase[data-focused="true"] > .scene-enhancement {
+		transform: scale(1.025);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.device-showcase[data-focused="true"] > .device-body,
+	.device-showcase[data-focused="true"] > .scene-enhancement {
+		transform: none;
+		transition: none;
+	}
+}
+
+.lab-track {
+	align-items: flex-start;
+}
+.lab-card details {
+	margin-top: 1.15rem;
+	padding-top: 0.8rem;
+	border-top: 1px solid #2a2832;
+	font-size: 0.825rem;
+}
+.lab-card summary {
+	cursor: pointer;
+	color: var(--color-muted);
+	min-height: 44px;
+	display: list-item;
+	padding-block: 0.6rem;
+}
+.lab-card summary:hover,
+.lab-card details[open] summary {
+	color: var(--color-ink);
+}
+.lab-card details p {
+	color: var(--color-muted);
+	font-size: 0.85rem;
+	line-height: 1.55;
+	margin-top: 0.4rem;
+}
+.lab-controls button:disabled {
+	opacity: 0.35;
+	cursor: default;
+	background: none;
+}
+
+.hero-actions .button-primary:hover {
+	box-shadow: 0 6px 24px #a78bfa20;
+}
+.hero-actions .button-primary svg {
+	transition: transform var(--duration-fast) var(--ease-out);
+}
+.hero-actions .button-primary:hover svg {
+	transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+	.hero-actions .button-primary svg {
+		transition: none;
+		transform: none;
 	}
 }

@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LabGlyph } from "@/components/ui/lab-glyph";
 import { interactionCopy, labExperiments } from "@/lib/home-content";
 import type { SiteLocale } from "@/lib/site-config";
 export function LabTrack({ locale }: { locale: SiteLocale }) {
 	const track = useRef<HTMLElement>(null);
 	const copy = interactionCopy[locale];
+	const [edges, setEdges] = useState({ start: true, end: false });
 	function move(direction: number) {
 		const element = track.current;
 		if (element)
@@ -34,8 +35,22 @@ export function LabTrack({ locale }: { locale: SiteLocale }) {
 				event.preventDefault();
 			}
 		};
+		const update = () =>
+			setEdges({
+				start: element.scrollLeft <= 2,
+				end:
+					element.scrollLeft + element.clientWidth >= element.scrollWidth - 2,
+			});
+		const observer = new ResizeObserver(update);
+		observer.observe(element);
+		element.addEventListener("scroll", update, { passive: true });
 		element.addEventListener("wheel", wheel, { passive: false });
-		return () => element.removeEventListener("wheel", wheel);
+		update();
+		return () => {
+			observer.disconnect();
+			element.removeEventListener("scroll", update);
+			element.removeEventListener("wheel", wheel);
+		};
 	}, []);
 	return (
 		<div className="lab-browser">
@@ -61,6 +76,12 @@ export function LabTrack({ locale }: { locale: SiteLocale }) {
 						<p className="eyebrow">{copy.labConcept}</p>
 						<h3>{experiment.title[locale]}</h3>
 						<p>{experiment.description[locale]}</p>
+						<details>
+							<summary>
+								{locale === "ru" ? "Что исследую" : "What I’m exploring"}
+							</summary>
+							<p>{experiment.question[locale]}</p>
+						</details>
 					</article>
 				))}
 			</section>
@@ -69,6 +90,7 @@ export function LabTrack({ locale }: { locale: SiteLocale }) {
 					type="button"
 					className="icon-button"
 					aria-label={copy.labPrevious}
+					disabled={edges.start}
 					onClick={() => move(-1)}
 				>
 					←
@@ -77,6 +99,7 @@ export function LabTrack({ locale }: { locale: SiteLocale }) {
 					type="button"
 					className="icon-button"
 					aria-label={copy.labNext}
+					disabled={edges.end}
 					onClick={() => move(1)}
 				>
 					→

@@ -211,6 +211,48 @@ export function SelectedWork({
 													aria-pressed={device === item}
 													onClick={() => setPreferredDevice(item)}
 												>
+													<svg
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														strokeWidth="1.5"
+														aria-hidden="true"
+													>
+														{item === "MacBook" ? (
+															<>
+																<rect
+																	x="4"
+																	y="4"
+																	width="16"
+																	height="12"
+																	rx="1.4"
+																/>
+																<path d="M2 19h20l-2-3H4z" />
+															</>
+														) : item === "iPad" ? (
+															<>
+																<rect
+																	x="4"
+																	y="3"
+																	width="16"
+																	height="18"
+																	rx="2"
+																/>
+																<path d="M11 18h2" />
+															</>
+														) : (
+															<>
+																<rect
+																	x="7"
+																	y="2"
+																	width="10"
+																	height="20"
+																	rx="2.4"
+																/>
+																<path d="M11 5h2M10 19h4" />
+															</>
+														)}
+													</svg>
 													{item}
 												</button>
 											))}

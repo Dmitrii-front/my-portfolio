@@ -42,7 +42,7 @@ export function neonJourney({
 		points = [
 			hub,
 			{ x: width * 0.87, y: hub.y + before * 0.25 },
-			{ x: width * 0.25, y: hub.y + before * 0.58 },
+			{ x: width * 0.46, y: hub.y + before * 0.58 },
 			device,
 			{
 				x: width * 0.85,
@@ -57,7 +57,7 @@ export function neonJourney({
 		points = [
 			hub,
 			{ x: width * 0.87, y: hub.y + before * 0.25 },
-			{ x: width * 0.25, y: hub.y + before * 0.58 },
+			{ x: width * 0.48, y: hub.y + before * 0.58 },
 			device,
 			{
 				x: width * 0.85,

@@ -101,9 +101,7 @@ export function Enhancement({
 		};
 	}, [hostRef, quality, scene, loaded]);
 	const modelSupported =
-		scene === "hub" ||
-		sceneProps.device == null ||
-		sceneProps.device === "MacBook";
+		scene === "hub" || Boolean(sceneProps.device && sceneProps.screen);
 	useEffect(() => {
 		if (!modelSupported) setReady(false);
 	}, [modelSupported]);

@@ -60,13 +60,30 @@ test("optional scenes preserve semantics, one canvas and verified texture switch
 		.getByRole("button", { name: "Portfolio", exact: true })
 		.click();
 	await expect(page.locator(".project-fallback")).toHaveCount(0);
-	await expect(page.locator(".device-selector button")).toHaveText(["MacBook"]);
+	await expect(page.locator(".device-selector button")).toHaveText([
+		"MacBook",
+		"iPad",
+		"iPhone",
+	]);
 	await expect(device).toBeVisible();
 	await expect(canvas).toHaveAttribute(
 		"data-texture",
 		/portfolio-desktop-(640|1280)\.webp/,
 	);
 	await expect(canvas).toHaveAttribute("data-persistent", "yes");
+	await page.getByRole("button", { name: "iPad", exact: true }).click();
+	await expect(canvas).toHaveAttribute(
+		"data-texture",
+		/portfolio-tablet-(640|1280)\.webp/,
+	);
+	await expect(canvas).toHaveAttribute("data-persistent", "yes");
+	await page.getByRole("button", { name: "iPhone", exact: true }).click();
+	await expect(canvas).toHaveAttribute(
+		"data-texture",
+		/portfolio-mobile-(640|780)\.webp/,
+	);
+	await expect(canvas).toHaveAttribute("data-persistent", "yes");
+	await page.getByRole("button", { name: "MacBook", exact: true }).click();
 	await page
 		.locator(".project-controls")
 		.getByRole("button", { name: "Pnlwise", exact: true })

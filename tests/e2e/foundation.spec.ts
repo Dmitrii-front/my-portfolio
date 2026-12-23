@@ -107,7 +107,9 @@ test("base breakpoint boundaries stay within the viewport", async ({
 			`overflow at ${width}px`,
 		).toBe(true);
 		for (const link of await page
-			.locator(".header-controls a:visible, summary:visible")
+			.locator(
+				".header-controls a:visible,  .mobile-navigation summary:visible",
+			)
 			.all()) {
 			const box = await link.boundingBox();
 			expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -120,14 +122,17 @@ test("mobile navigation opens by keyboard and closes with Escape and navigation"
 }, info) => {
 	test.skip(info.project.name === "desktop");
 	await page.goto("/en");
-	const trigger = page.locator("summary");
+	const trigger = page.locator(".mobile-navigation summary");
 	await trigger.focus();
 	await page.keyboard.press("Enter");
-	await expect(page.locator("details")).toHaveAttribute("open", "");
+	await expect(page.locator(".mobile-navigation")).toHaveAttribute("open", "");
 	await page.keyboard.press("Tab");
 	await expect(page.locator(".mobile-panel a").first()).toBeFocused();
 	await page.keyboard.press("Escape");
-	await expect(page.locator("details")).not.toHaveAttribute("open", "");
+	await expect(page.locator(".mobile-navigation")).not.toHaveAttribute(
+		"open",
+		"",
+	);
 	await expect(trigger).toBeFocused();
 	await trigger.click();
 	await page
@@ -135,13 +140,19 @@ test("mobile navigation opens by keyboard and closes with Escape and navigation"
 		.getByRole("link", { name: "Work" })
 		.click();
 	await expect(page).toHaveURL(/\/en\/projects$/);
-	await expect(page.locator("details")).not.toHaveAttribute("open", "");
+	await expect(page.locator(".mobile-navigation")).not.toHaveAttribute(
+		"open",
+		"",
+	);
 	await trigger.click();
 	await page
 		.locator(".mobile-panel")
 		.getByRole("link", { name: "Work" })
 		.click();
-	await expect(page.locator("details")).not.toHaveAttribute("open", "");
+	await expect(page.locator(".mobile-navigation")).not.toHaveAttribute(
+		"open",
+		"",
+	);
 	await expect(trigger).toBeFocused();
 });
 
@@ -191,7 +202,7 @@ test("content, native menu and language choice work without JavaScript", async (
 	await expect(
 		page.locator(".contact-noscript").getByRole("link", { name: "GitHub" }),
 	).toBeVisible();
-	await page.locator("summary").click();
+	await page.locator(".mobile-navigation summary").click();
 	await expect(page.locator(".contact-noscript a")).toHaveCount(4);
 	await page
 		.locator(".mobile-panel")
