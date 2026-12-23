@@ -49,8 +49,8 @@ export const projects = [
 		title: "Healthy",
 		category: { en: "Healthcare", ru: "Здравоохранение" },
 		summary: {
-			en: "Healthcare MVP in refinement. Founder, product manager and medical consultant.",
-			ru: "Медицинский MVP на этапе доработки. Основатель, продуктовый менеджер и медицинский консультант.",
+			en: "Healthcare MVP. Founder, product manager and medical consultant.",
+			ru: "Медицинский MVP. Основатель, продуктовый менеджер и медицинский консультант.",
 		},
 		role: {
 			en: "Founder / Product Manager / Medical Consultant",
@@ -58,8 +58,8 @@ export const projects = [
 		},
 		period: { start: "2026-03", end: null },
 		status: {
-			en: "MVP nearly complete; refinement only. No public launch.",
-			ru: "MVP почти завершён; только доработка. Публичного запуска не было.",
+			en: "MVP was nearly complete as of October 2026. No public launch reported at that point.",
+			ru: "К октябрю 2026 года MVP был почти завершён. На тот момент публичного запуска не было.",
 		},
 		ownership: {
 			en: "Product and medical-domain contribution within a four-person team; not sole engineering authorship.",

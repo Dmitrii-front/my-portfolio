@@ -91,6 +91,8 @@ describe("canonical public content", () => {
 	it("keeps concepts, attribution and public-claim boundaries explicit", () => {
 		expect(labExperiments.every((e) => e.maturity === "concept")).toBe(true);
 		expect(getProject("healthy")?.status.en).toContain("No public launch");
+		expect(getProject("healthy")?.status.en).toContain("October 2026");
+		expect(getProject("healthy")?.status.ru).toContain("октябрю 2026");
 		expect(caseStudies.healthy.results[0].en).toContain("test participants");
 		expect(getProject("portfolio")?.ownership.en).toContain("Codex assists");
 		expect(caseStudies.portfolio.results[0].en).toContain(

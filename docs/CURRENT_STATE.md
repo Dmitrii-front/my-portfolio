@@ -1,5 +1,15 @@
 # Current State
 
+## 2026-12-23 — local release-readiness review
+
+- Local `main`, tracked `origin/main` and actual GitHub `main` initially matched `2bb72ac427eadea5d31a64adeafab2bde47bf83f`; the public repository and GitHub profile are reachable. Telegram returned HTTP 200; LinkedIn returned HTTP 999 (anti-automated access), so destination still needs human checking. Email format/owner-confirmed address is retained; delivery was not tested.
+- Reviewed existing bilingual case evidence; dated Healthy's MVP status to October 2026 rather than claiming current team activity. No change to Healthy itself, original facts, dates, assets or project scope. Other unsupported results remain omitted.
+- Fresh dependency audit identified four advisories. Updated Next.js 16.3.8 → 16.5.3 and compatible indirect dependencies (`cross-spawn` 7.1.2, `semver` 7.8.6, `vite` 8.4.5); both all-dependency and production audits reported zero vulnerabilities. No force used. Fresh `npm run check` passes lint, strict typecheck, 33 units, and 23-route build. Pre-upgrade browser suite: 58 pass, 41 profile skips. Post-upgrade isolated Chromium browser suite also passes 58 tests with 41 intentional profile skips (all 18 EN/RU reading routes, axe, internal links, 375/768/1024/1440px overflow, keyboard/no-JS locale/contact interactions and WebGL fallback). Desktop/mobile Hero captures visually reviewed; actual physical-device and hosted QA remain unverified.
+- Local-only preview: `http://127.0.0.1:3196/en` or `/ru` while `npm run start -- --hostname 127.0.0.1 --port 3196` runs. Root browser-language redirect returns 307, robots still disallows all, page metadata remains noindex/nofollow.
+- Prepared [free preview checklist](PREVIEW_RELEASE_CHECKLIST.md): Workers Free rather than naïve Pages static export (dynamic language handlers), pending adapter tests and explicit external-preview approval. No deployment/push, no index/hosting changes. CMS is not required for this preview; owner editorial review remains open.
+
+## Historical Phase 5.0 / 5.1 handoff (2026-10-12)
+
 **Updated:** 2026-10-12 — Phase 5.0 / 5.1 canonical content.
 **Application:** Content implementation on the frozen Phase 4.2 working visual baseline.
 **Status:** Implemented for owner editorial review. STOP; no later phase or visual polish authorized.

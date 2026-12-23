@@ -80,8 +80,8 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
 		],
 		solution: [
 			{
-				en: "Current project documentation records authentication, patient and doctor profiles, appointments and scheduling as implemented API groups. Clinic functionality is partial; supporting notifications, reviews and medical-record functionality are also partial. These are development capabilities, not evidence of production appointments or public usage.",
-				ru: "Актуальная документация проекта фиксирует реализованные API-группы авторизации, профилей пациентов и врачей, приёмов и расписания. Функциональность клиник частичная; уведомления, отзывы и медицинские записи также реализованы частично. Это возможности разработки, а не доказательство реальных production-приёмов или публичного использования.",
+				en: "Project documentation from the MVP development phase records authentication, patient and doctor profiles, appointments and scheduling as implemented API groups. Clinic functionality is partial; supporting notifications, reviews and medical-record functionality are also partial. These are development capabilities, not evidence of production appointments or public usage.",
+				ru: "Документация проекта на этапе разработки MVP фиксирует реализованные API-группы авторизации, профилей пациентов и врачей, приёмов и расписания. Функциональность клиник частичная; уведомления, отзывы и медицинские записи также реализованы частично. Это возможности разработки, а не доказательство реальных production-приёмов или публичного использования.",
 			},
 		],
 		architecture: [
@@ -92,8 +92,8 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
 		],
 		results: [
 			{
-				en: "The four-person team has an almost-complete MVP and is refining it, not pursuing work beyond MVP at this stage. There has been no public launch. Doctors, clinics and patients involved so far are test participants; captured catalog figures and historical roadmap targets are not traction. No patient, booking or revenue metrics are claimed.",
-				ru: "У команды из четырёх человек почти завершённый MVP; сейчас идёт его доработка, без работы за пределами MVP. Публичного запуска не было. Участвовавшие врачи, клиники и пациенты — тестовые участники; числа в каталоге на снимке и старые цели roadmap не являются traction. Метрики пациентов, записей или выручки не заявляются.",
+				en: "As of October 2026, the four-person team had a nearly complete MVP and no public launch. Doctors, clinics and patients involved so far are test participants; captured catalog figures and historical roadmap targets are not traction. No patient, booking or revenue metrics are claimed.",
+				ru: "К октябрю 2026 года у команды из четырёх человек был почти завершённый MVP без публичного запуска. Участвовавшие врачи, клиники и пациенты — тестовые участники; числа в каталоге на снимке и старые цели roadmap не являются traction. Метрики пациентов, записей или выручки не заявляются.",
 			},
 		],
 		technologies: ["React", "NestJS", "PostgreSQL"],

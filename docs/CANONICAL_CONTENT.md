@@ -36,7 +36,7 @@ Home only changes copy/projections. `REAL USERS` becomes `USER NEEDS` (RU `ЗА�
 | PRIVATE | Credentials, account settings, financial statements, patient data, internal investor/legal details and private repositories. No such records copied into public content or artifacts |
 | DO NOT CLAIM | Users/customers/revenue/traction/production appointments, screenshot catalog counts as adoption, sample P&L as business metrics, old roadmap targets as results, universal PDF support, live commercial payment activation, sole Healthy engineering authorship, every Portfolio line manually written, unsupported seniority/skills/employers |
 
-Healthy owner confirmation governs current launch/MVP status over dated documentation targets. Generic Lab Telegram Bot remains distinct from the backlog Telegram Portfolio Bot; no parser/payment/agent/bot runtime is implied by its title. No inferred Portfolio start date or team size.
+Healthy launch/MVP status in this evidence matrix reflects the October 2026 owner confirmation, not a fresh project audit. The portfolio case dates this historic status explicitly; current team activity or launch status is not inferred. Generic Lab Telegram Bot remains distinct from the backlog Telegram Portfolio Bot; no parser/payment/agent/bot runtime is implied by its title. No inferred Portfolio start date or team size.
 
 ## Validation and remaining scope
 
