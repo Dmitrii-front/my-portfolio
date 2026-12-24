@@ -36,12 +36,11 @@ export function ProjectList({
 							<p className="eyebrow">{project.category[locale]}</p>
 							<Title className="project-title">{project.title}</Title>
 							<p className="project-description">{project.summary[locale]}</p>
-							<p className="project-role">
-								{project.role[locale]}
-								{project.period && (
-									<> · {formatPeriod(project.period, locale)}</>
-								)}
-							</p>
+							{project.period && (
+								<p className="project-role">
+									{formatPeriod(project.period, locale)}
+								</p>
+							)}
 							<p className="project-status">{project.status[locale]}</p>
 							<span className="project-case-link">
 								{locale === "ru" ? "Смотреть кейс" : "View case study"}{" "}

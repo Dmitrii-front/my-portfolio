@@ -1055,3 +1055,10 @@
 		0 0 6px #08090b,
 		0 0 12px #08090b;
 }
+
+/* Let the localized mobile headline use the available width; 13ch varies sharply with system fonts. */
+@media (max-width: 767px) {
+	.home-composition .hero-copy h1 {
+		max-width: 100%;
+	}
+}
