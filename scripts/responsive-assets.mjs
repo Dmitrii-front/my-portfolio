@@ -8,14 +8,14 @@ const sharp = require(
 const sources = [
 	[
 		"portfolio-mobile",
-		"84073df7abc9451e4ff7992a947e5c350ea6e3fc67aaea473c78e333b0f3c38c",
+		"612c3b1fd5bac941a751b7a2553f9d01cbed99fbf6ad559024867439daabe2cb",
 		780,
 		1688,
 		[390, 640, 780],
 	],
 	[
 		"portfolio-tablet",
-		"33c25488086a02ede6b6b948fcf9e0b477a2e384df7eb772a288693823a7ffdb",
+		"373dc867a66f5f8c578c42d7e15c4428a8096afc391fa8ad13279dfd68440e06",
 		1536,
 		1152,
 		[640, 1280],
@@ -35,8 +35,14 @@ const sources = [
 		[640, 1280],
 	],
 ];
-for (const [name, hash, width, height, derivatives] of sources) {
-	const input = await readFile(`assets/sources/${name}.png`);
+for (const [name, hash, width, height, derivatives] of sources.filter(
+	(source) =>
+		process.argv[2] !== "--portfolio" || source[0].startsWith("portfolio-"),
+)) {
+	const inputName = name.startsWith("portfolio-")
+		? name.replace("portfolio-", "portfolio-integrated-")
+		: name;
+	const input = await readFile(`assets/sources/${inputName}.png`);
 	const meta = await sharp(input).metadata();
 	if (
 		meta.width !== width ||

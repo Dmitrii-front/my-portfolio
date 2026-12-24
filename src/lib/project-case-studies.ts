@@ -150,8 +150,8 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
 		media: {
 			device: "MacBook",
 			caption: {
-				en: "Real desktop Home captured on 6 October 2026 at the accepted earlier baseline. Not a current full-page content capture.",
-				ru: "Реальный desktop Home от 6 октября 2026 года на принятом раннем baseline. Не актуальный снимок всего контента страницы.",
+				en: "Actual desktop Home captured in the integrated review candidate on 24 December 2026 (reduced-motion mode). This is not evidence of public deployment.",
+				ru: "Реальная главная страница локального предпросмотра от 24 декабря 2026 года (режим уменьшенного движения). Не подтверждение публичного размещения.",
 			},
 		},
 		links: [

@@ -10,5 +10,5 @@
 
 ## Unresolved
 - Owner editorial acceptance and rights-cleared new client case, KOL/freelance details and CV; check actual contact destinations before publication.
-- Original Hub is integrated; mobile Neon and Lab treatments are undergoing visual verification. No final owner acceptance is claimed.
+- Original Hub is integrated; mobile Neon and Lab treatments reviewed on 390/1440. New real Portfolio Home screen sources replace old self-case previews while retaining earlier originals. No final owner acceptance is claimed.
 - Authentication, CMS, agent draft workflows, audit, analytics, SEO release, physical device QA and hosting remain separate. No public launch or cost.

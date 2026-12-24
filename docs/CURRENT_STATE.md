@@ -1,10 +1,10 @@
 # Current State
 
-## 2026-12-24 — integrated completion candidate (in verification)
+## 2026-12-24 — integrated completion candidate
 
 - Original sculptural Product Hub was recovered from the retained private patch, SHA-256 verified, and applied cleanly to cb68be9. The separate Mac reconstruction is preserved, not merged or overwritten. Public main and live deployment unchanged.
 - Added a visual portfolio catalogue with genuine screenshots, case editorial layouts, verified responsive variants, distinct About/Experience/Lab/Contact pages, no new factual assertions or provider dependencies. Refined the mobile Neon route and softened the Lab foreground so the line remains readable without masking whole sections.
-- Detailed plan: COMPLETION_PLAN_2026-12-24.md. Editorial scope: CONTENT_REVIEW_2026-12-24.md. Integrated QA underway; physical device, owner final editorial acceptance, CMS, agent, analytics, external preview and release remain outstanding. No payments or public launch.
+- Detailed plan: COMPLETION_PLAN_2026-12-24.md. Editorial scope: CONTENT_REVIEW_2026-12-24.md. Next scoped CMS proposal: CMS_FOUNDATION_2026-12-24.md. New Portfolio-only real device sources (current integrated preview), original PNGs preserved. Fresh integrated npm run check passes lint (no warnings), strict types, 35 unit tests, 23 routes; HTTP smoke: 18 localized pages, noindex, 19 image URLs and 16 internal routes pass. Portable Chromium 153: formal editorial and canonical/axe checks (all EN/RU routes), verified device choices and Neon layering passed; some subsequent tests were blocked by the headless browser closing its reused context. A fresh single-context targeted run passed 4 RU/EN × 390/1440 Home combinations, 16 layer clicks, Products opening/closing, 12 inner-page captures, 3 device switches, Healthy desktop-only, 4 contact channels, actual Hub WebGL ready, zero uncaught page errors. Remaining full-suite repeat, physical Safari/device and field performance, owner editorial/visual acceptance, private external preview, CMS, agent, analytics and release remain outstanding. No payments or public launch.
 
 ## 2026-12-24 — interactive Product Hub (D-018)
 

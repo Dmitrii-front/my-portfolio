@@ -1,5 +1,9 @@
 # Audited project imagery
 
+## Current source update — 2026-12-24
+
+Portfolio's three screen variants now use actual rendered Home captures from the integrated candidate, including the recovered sculptural Hub. Original October and December 23 files are retained; the three new sources, exact provenance and hashes are in assets/sources/README.md. Pnlwise has three audited variants, Healthy only desktop; earlier historical missing-variant counts below are snapshots, not current status. No new client or private data images added.
+
 ## Current responsive evidence — 2026-12-23
 
 The historical October audit below remains for provenance. Current availability is **7 of 9** genuine project/device combinations: Pnlwise and Portfolio have MacBook, iPad and iPhone; Healthy remains MacBook-only. Four source PNGs are browser captures of the real public Home route from the isolated Pnlwise source at `18bd76e11e9d7082917c6945a2b3fcc958594d8b` and the Portfolio baseline at `fc0fa0529a04728d1fdc6fc1c98e4ef81039b1b2`. Tablet: 1024×768 CSS px / DPR 1.5 (1536×1152); phone: 390×844 / DPR 2 (780×1688). Chrome, reduced motion, no private data, no browser chrome, no Pnlwise payment or account activity. Sample report is identified as such. Visually reviewed.

@@ -28,8 +28,8 @@ const sources = [
 ];
 sources.push({
 	slug: "portfolio",
-	source: resolve("assets/sources/portfolio-desktop.png"),
-	sha256: "5ae2a4764b0f1750f7ebe7412fc2a98fe9118ed151153f38441aaa6e0086e764",
+	source: resolve("assets/sources/portfolio-integrated-desktop.png"),
+	sha256: "656f0f2c1001663bbcfc6d391b8c20cd4b8cff2e7756173c7dca4ad25e2c5313",
 });
 await mkdir(output, { recursive: true });
 for (const source of sources.filter(

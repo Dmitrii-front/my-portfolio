@@ -720,8 +720,11 @@
 	border: 0;
 	cursor: pointer;
 }
-.contact-trigger > span:first-child {
-	font-size: 1.5rem;
+.contact-trigger-icon {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
 	line-height: 1;
 }
 .contact-fan[data-open="true"] .contact-trigger {

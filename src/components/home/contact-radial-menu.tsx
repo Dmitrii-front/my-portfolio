@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { interactionCopy } from "@/lib/home-content";
 import { publicContacts, type SiteLocale } from "@/lib/site-config";
 import { ContactIcon } from "@/components/ui/contact-icon";
+import { Arrow } from "@/components/ui/arrow";
 // A 180° upward fan. Mobile scales the radius, not the interaction model.
 const positions = [
 	[-1, 0],
@@ -65,7 +66,22 @@ export function ContactRadialMenu({
 				aria-controls="contact-channels"
 				onClick={() => setOpen(!open)}
 			>
-				<span aria-hidden="true">{open ? "×" : "↗"}</span>
+				<span aria-hidden="true" className="contact-trigger-icon">
+					{open ? (
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							className="arrow"
+						>
+							<path d="m6 6 12 12M18 6 6 18" />
+						</svg>
+					) : (
+						<Arrow diagonal />
+					)}
+				</span>
 				<span>{open ? copy.close : label}</span>
 			</button>
 			<div
