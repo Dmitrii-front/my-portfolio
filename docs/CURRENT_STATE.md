@@ -1,5 +1,17 @@
 # Current State
 
+## 2026-12-24 — integrated completion candidate (in verification)
+
+- Original sculptural Product Hub was recovered from the retained private patch, SHA-256 verified, and applied cleanly to cb68be9. The separate Mac reconstruction is preserved, not merged or overwritten. Public main and live deployment unchanged.
+- Added a visual portfolio catalogue with genuine screenshots, case editorial layouts, verified responsive variants, distinct About/Experience/Lab/Contact pages, no new factual assertions or provider dependencies. Refined the mobile Neon route and softened the Lab foreground so the line remains readable without masking whole sections.
+- Detailed plan: COMPLETION_PLAN_2026-12-24.md. Editorial scope: CONTENT_REVIEW_2026-12-24.md. Integrated QA underway; physical device, owner final editorial acceptance, CMS, agent, analytics, external preview and release remain outstanding. No payments or public launch.
+
+## 2026-12-24 — interactive Product Hub (D-018)
+
+- Owner accepted a new sculptural visual concept. Candidate replaces the disconnected cards with a real procedural WebGL crystal, machined frame, dark AI network and foundation joined by a light axis. Every full-size layer target responds to pointer, focus and tap: active caption, localized highlight, subtle lift and parallax; Products opens the three existing destination links without resizing or hiding the sculpture; Escape returns focus. Static SVG uses the same four stations and interaction logic when WebGL or motion is unavailable. No new packages; main styling, Neon geometry, other sections and content remain unchanged.
+- Fresh production `npm run check` passed lint, strict types, 35 unit tests and 23 routes. Actual Chromium: 4/4 direct center clicks, 4/4 mobile touch centers with reduced motion, Escape and Pnlwise destination, no page errors, 12/12 language × width combinations (320/375/390/768/1024/1440) and 12/12 expanded layout stability. Scoped axe active and expanded states EN/RU reported zero violations. Visible WebGL scene renders ~16.9k triangles / 76 first-frame draws; software-browser screen capture is not a physical FPS certification. Model is deliberately lighter than the illustrated reference; visual review and physical Safari/device QA are pending.
+- Screen captures and short demonstration assembled from actual browser frames are saved for owner review. Isolated local review commit/Library patch preserved; public repository and live site unchanged. WorkHub/Obsidian unavailable while owner Mac is offline, so no local governance sync claimed. Next: owner visual review, then merge/sync/publish only as authorized. No production release or new hosting costs.
+
 ## 2026-12-23 — bounded visual refinement (D-017)
 
 - Candidate branch: `miri/portfolio-2026-12-23`. Original dark design, one native sticky scene, Hub and Contact retained. Three real procedural device geometries (MacBook/iPad/iPhone), subtle viewport-focused growth, accessible selectors, no layout shift; seven real screen variants (Healthy desktop-only).

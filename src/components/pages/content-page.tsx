@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
+import { ContactIcon } from "@/components/ui/contact-icon";
+import { LabGlyph } from "@/components/ui/lab-glyph";
 import { contentLabels, formatPeriod } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionaries";
 import { experience, experienceRecord } from "@/lib/experience";
@@ -23,10 +25,12 @@ export function ContentPage({
 	const dictionary = getDictionary(locale);
 	const labels = contentLabels[locale];
 	return (
-		<Container className="inner-page">
+		<Container
+			className={`inner-page content-editorial content-editorial-${page}`}
+		>
 			<PageHeading {...dictionary.pages[page]} />
 			{page === "about" && (
-				<div className="case-sections">
+				<div className="case-sections editorial-list">
 					<section>
 						<h2>{dictionary.content.approach}</h2>
 						<p>{profile.approach[locale]}</p>
@@ -34,7 +38,7 @@ export function ContentPage({
 					<section>
 						<h2>{labels.capabilities}</h2>
 						{profile.capabilities.map((capability) => (
-							<div key={capability.text.en}>
+							<div className="capability-row" key={capability.text.en}>
 								<p>{capability.text[locale]}</p>
 								<div className="flex flex-wrap gap-6">
 									{capability.projects.map((slug) => (
@@ -74,65 +78,94 @@ export function ContentPage({
 				</div>
 			)}
 			{page === "experience" && (
-				<div className="case-sections">
+				<div className="case-sections experience-timeline">
 					{experience.map((entry) => {
 						const record = experienceRecord(entry);
 						return (
-							<section key={record.id} data-experience={record.id}>
-								<h2>
-									{record.organization[locale]}
-									{!record.projectSlug &&
-										record.context &&
-										` — ${record.context[locale]}`}
-								</h2>
-								{record.role[locale] !== record.organization[locale] && (
-									<p>{record.role[locale]}</p>
-								)}
-								<p>
-									<time dateTime={record.period.start}>
-										{formatPeriod(record.period, locale)}
-									</time>
-								</p>
-								{record.responsibilities.map((text) => (
-									<p key={text.en}>{text[locale]}</p>
-								))}
-								{record.projectSlug && (
-									<Link
-										className="text-link"
-										href={localizedPath(
-											locale,
-											`/projects/${record.projectSlug}`,
-										)}
-									>
-										{dictionary.home.caseStudy}
-										<Arrow diagonal />
-									</Link>
-								)}
+							<section
+								key={record.id}
+								data-experience={record.id}
+								className="experience-event"
+							>
+								<time
+									className="experience-date"
+									dateTime={record.period.start}
+								>
+									{formatPeriod(record.period, locale)}
+								</time>
+								<div className="experience-body">
+									<h2>
+										{record.organization[locale]}
+										{!record.projectSlug &&
+											record.context &&
+											` — ${record.context[locale]}`}
+									</h2>
+									{record.role[locale] !== record.organization[locale] && (
+										<p>{record.role[locale]}</p>
+									)}
+
+									{record.responsibilities.map((text) => (
+										<p key={text.en}>{text[locale]}</p>
+									))}
+									{record.projectSlug && (
+										<Link
+											className="text-link"
+											href={localizedPath(
+												locale,
+												`/projects/${record.projectSlug}`,
+											)}
+										>
+											{dictionary.home.caseStudy}
+											<Arrow diagonal />
+										</Link>
+									)}
+								</div>
 							</section>
 						);
 					})}
 				</div>
 			)}
 			{page === "lab" && (
-				<div className="case-sections">
+				<div className="lab-editorial-grid">
 					{labExperiments.map((item) => (
-						<section key={item.id}>
+						<section key={item.id} className="lab-editorial-item">
+							<div className="lab-editorial-mark">
+								<LabGlyph concept={item.id} />
+								<span>{labels.concept}</span>
+							</div>
 							<h2>{item.title[locale]}</h2>
-							<p>{labels.concept}</p>
 							<p>{item.description[locale]}</p>
+							<div className="lab-research-question">
+								<span>
+									{locale === "ru" ? "Что исследую" : "Research question"}
+								</span>
+								<p>{item.question[locale]}</p>
+							</div>
 						</section>
 					))}
 				</div>
 			)}
 			{page === "contact" && (
-				<section className="content-section">
-					<p>{dictionary.content.contactPending}</p>
-					{publicContacts.map((channel) => (
-						<a key={channel.name} className="text-link" href={channel.href}>
-							{channel.name}
-							<Arrow diagonal />
-						</a>
-					))}
+				<section className="contact-editorial">
+					<div>
+						<h2>{locale === "ru" ? "Связаться со мной" : "Get in touch"}</h2>
+						<p>{dictionary.content.contactPending}</p>
+					</div>
+					<div className="contact-list">
+						{publicContacts.map((channel) => (
+							<a
+								key={channel.name}
+								className="contact-list-link"
+								href={channel.href}
+							>
+								<span className="contact-list-icon">
+									<ContactIcon name={channel.name} />
+								</span>
+								<span>{channel.name}</span>
+								<Arrow diagonal />
+							</a>
+						))}
+					</div>
 				</section>
 			)}
 		</Container>

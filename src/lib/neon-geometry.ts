@@ -30,7 +30,7 @@ export function neonJourney({
 		points = [
 			hub,
 			{ x: width * 0.84, y: hub.y + before * 0.25 },
-			{ x: width * 0.13, y: hub.y + before * 0.58 },
+			{ x: width * 0.72, y: hub.y + before * 0.58 },
 			device,
 			{ x: width * 0.8, y: device.y + (lab.y - device.y) * 0.33 },
 			lab,

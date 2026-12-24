@@ -4,13 +4,15 @@ import type { Dictionary } from "@/lib/dictionaries";
 import { interactionCopy, projectSelectionEvent } from "@/lib/home-content";
 import { projects } from "@/lib/projects";
 import type { SiteLocale } from "@/lib/site-config";
+import { Arrow } from "@/components/ui/arrow";
 import { Enhancement } from "@/components/three/enhancement";
+import { HubSculpture } from "./hub-sculpture";
 const nodes = ["idea", "development", "ai", "users"] as const;
 const paths = [
-	"M220 200 Q160 125 105 80",
-	"M220 200 Q300 140 350 112",
-	"M220 200 Q130 240 92 298",
-	"M220 200 Q270 280 337 321",
+	"M105 74 H140",
+	"M326 155 H338",
+	"M105 224 H114",
+	"M326 297 H338",
 ];
 export function ProductHub({
 	labels,
@@ -53,6 +55,7 @@ export function ProductHub({
 				data-active={active ?? ""}
 				data-expanded={expanded}
 			>
+				<HubSculpture active={active} />
 				<Enhancement
 					hostRef={stage}
 					scene="hub"
@@ -95,13 +98,16 @@ export function ProductHub({
 					}}
 				>
 					{labels.products}
-					<span className="hub-core" aria-hidden="true" />
+					<span className="hub-product-arrow" aria-hidden="true">
+						<Arrow diagonal />
+					</span>
 				</button>
 				{nodes.map((node, index) => (
 					<button
 						type="button"
 						key={node}
 						className={`hub-node hub-${node}`}
+						aria-label={labels[node]}
 						aria-pressed={active === node}
 						aria-describedby="hub-context"
 						style={{
@@ -116,12 +122,17 @@ export function ProductHub({
 							setExpanded(false);
 						}}
 					>
-						{labels[node]}
+						<span className="hub-annotation">
+							{node === "ai"
+								? labels[node]
+								: labels[node][0] +
+									labels[node].slice(1).toLocaleLowerCase(locale)}
+						</span>
 					</button>
 				))}
 			</div>
 			<div className="hub-context" id="hub-context" aria-live="polite">
-				{active ? copy.hub[active] : copy.hubPrompt}
+				<span>{active ? copy.hub[active] : copy.hubPrompt}</span>
 			</div>
 			<div className="hub-featured" id="hub-featured" hidden={!expanded}>
 				<p className="eyebrow">{copy.featured}</p>
@@ -140,7 +151,7 @@ export function ProductHub({
 							}}
 						>
 							{project.title}
-							<span aria-hidden="true">↗</span>
+							<Arrow diagonal />
 						</a>
 					))}
 				</div>

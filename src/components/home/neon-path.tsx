@@ -151,7 +151,7 @@ export function NeonPath() {
 			const exit = w.bottom - bounds.top - travel - 30;
 			const lx =
 					l.left - bounds.left + l.width * (bounds.width < 768 ? 0.3 : 0.22),
-				ly = l.top - bounds.top - travel + l.height * 0.42;
+				ly = l.top - bounds.top - travel + l.height * 0.82;
 			const cx = c.left + c.width / 2 - bounds.left,
 				cy =
 					c.top -

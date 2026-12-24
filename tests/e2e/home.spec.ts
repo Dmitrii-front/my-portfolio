@@ -692,3 +692,48 @@ test("Lab concept details disclose questions without inventing shipped features"
 	await details.locator("summary").click();
 	await expect(details).not.toHaveAttribute("open", "");
 });
+
+test("each sculpture layer is a full-size interactive target with a static alternative", async ({
+	page,
+}, info) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/ru");
+	const hub = page.locator("#product-hub");
+	await hub.scrollIntoViewIfNeeded();
+	await expect(hub.locator(".hub-sculpture")).toBeVisible();
+	await expect(hub.locator("canvas")).toHaveCount(0);
+	for (const node of ["idea", "development", "ai", "users"]) {
+		const layer = hub.locator(`.hub-${node}`);
+		const bounds = await layer.boundingBox();
+		expect(bounds).not.toBeNull();
+		expect(bounds?.height).toBeGreaterThanOrEqual(44);
+		const position = {
+			x: (bounds?.width ?? 0) / 2,
+			y: (bounds?.height ?? 0) / 2,
+		};
+		if (info.project.name === "mobile") await layer.tap({ position });
+		else await layer.click({ position });
+		await expect(layer).toHaveAttribute("aria-pressed", "true");
+		await expect(hub.locator(`[data-hub-layer="${node}"]`)).toHaveAttribute(
+			"data-lit",
+			"true",
+		);
+		await expect(hub.locator("#hub-context")).not.toContainText(
+			"Исследуйте путь",
+		);
+	}
+	const stage = hub.locator(".product-hub");
+	const before = await stage.boundingBox();
+	await hub.locator(".hub-products").click();
+	await expect(hub.locator("#hub-featured")).toBeVisible();
+	await expect(hub.locator(".hub-products")).toBeVisible();
+	await expect(hub.locator(".hub-sculpture")).toBeVisible();
+	const after = await stage.boundingBox();
+	expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThan(
+		1,
+	);
+	await hub.locator("#hub-featured a").first().focus();
+	await page.keyboard.press("Escape");
+	await expect(hub.locator("#hub-featured")).toBeHidden();
+	await expect(hub.locator(".hub-products")).toBeFocused();
+});

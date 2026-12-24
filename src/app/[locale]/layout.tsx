@@ -8,6 +8,7 @@ import { siteOrigin } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 import "../globals.css";
 import "../../../styles/home.css";
+import "../../../styles/content.css";
 
 export const metadata: Metadata = {
 	metadataBase: siteOrigin(),

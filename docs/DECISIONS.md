@@ -143,3 +143,11 @@ Durable decisions are recorded here. Proposed changes that materially affect UX,
 - **Devices:** Own procedural MacBook, landscape tablet and portrait phone frames; actual per-device project screenshots only. Pnlwise and Portfolio have verified adaptations; Healthy remains desktop-only until real assets are available. No generated project UI, missing-asset disguise or fabricated achievements.
 - **Lab:** Keep concepts distinct from shipped products; native details expose one exploratory question and navigation buttons reflect scroll boundaries.
 - **Release boundary:** No production publication, CMS, new runtime packages or indexing; separate candidate branch and local preview for owner review.
+
+## D-018 — Interactive sculptural Product Hub
+
+- **Date:** 2026-12-24
+- **Status:** Owner approved the illustrated four-layer visual concept and requested motion plus individual interactive elements.
+- **Decision:** Replace the five disconnected rectangular nodes with one native 3D assembly: faceted violet idea crystal, recessed machined development frame, dark glass AI network layer, and graphite foundation for people's needs. A thin shared axis links the four; localized lighting, annotations and existing palette remain. The illustration was a visual direction, not a promise of pixel-exact photorealism.
+- **Interaction:** Entire layer zones and labels are accessible buttons. Hover/focus/tap/click reveal the existing bilingual description, highlight and subtly lift the selected part; Products opens the existing featured-project destinations, Escape closes and restores focus. Retain native scroll, one optional demand-driven Canvas, low-power/WebGL-failure and reduced-motion vector fallback.
+- **Boundary:** Keep Hero typography, background, Neon geometry, remaining sections, project data, deployment and dependencies unchanged. Isolated review branch only; visual acceptance of the implementation and physical-device QA are pending.
