@@ -101,6 +101,10 @@
 .hub-composition {
 	position: relative;
 	min-width: 0;
+	/* Keep the query container outside the aspect-ratio stage. Inline-size
+	   containment on the stage can lose its children's layout when disclosure
+	   clears the active layer (Chromium). The fieldset owns the same width. */
+	container-type: inline-size;
 }
 .hub-context {
 	min-height: 4.8rem;
@@ -118,9 +122,6 @@
 	text-shadow:
 		0 1px 3px #08080b,
 		0 0 5px #08080b;
-}
-.product-hub {
-	container-type: inline-size;
 }
 .hub-sculpture {
 	position: absolute;
