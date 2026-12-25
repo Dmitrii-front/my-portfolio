@@ -15,7 +15,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "assets:prepare": "node scripts/project-assets.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "cms:demo": "vite --config tools/cms-editor/vite.config.ts",
+    "test:cms:browser": "playwright test --config tools/cms-editor/playwright.config.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
@@ -36,6 +38,7 @@
     "@types/three": "0.186.0",
     "tailwindcss": "4.3.3",
     "typescript": "7.0.2",
+    "vite": "8.4.5",
     "vitest": "5.0.3"
   }
 }

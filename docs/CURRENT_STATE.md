@@ -1,5 +1,12 @@
 # Current State
 
+## 2026-12-25 — isolated CMS editor workflow
+
+- The editor lives in `tools/cms-editor` outside the Next.js application and runs on loopback only with `npm run cms:demo`. Three invented fixture projects, no browser credentials, provider, external requests, client material, storage or public admin route. The existing canonical public content and main branch are untouched.
+- Project basics, RU/EN narrative, ordered list, featured/archive controls, approved synthetic media metadata, draft vs published preview, explicit publication with field-change summary, and new-version rollback. In-memory state resets on refresh. No authorisation claim: the fixture owner is internal to the local simulator, never exposed as a role switch. Media upload, durable storage, authentic owner/agent roles and integration with public snapshots are not implemented.
+- Browser workflow on desktop 1440 and phone 390: four cases passed (both languages, ordering/featured, saved draft not reflected in published preview, publication/rollback, rejection of missing translations, media availability, Escape and accessibility). Unit/build verification: 47 tests, strict types, lint, 23 existing routes. No public route for the editor. Mac offline; native Safari/device and WorkHub/Obsidian sync remain pending.
+- Run `npm run cms:demo`, open http://127.0.0.1:4317; `npm run test:cms:browser` for isolated E2E. The dev-only Vite version 8.4.5 was already pinned transitively in the lockfile. Next: implement persistent server adapter and verified authentication/MFA, protected scoped agent, transactional publishing/read adapter and media review. Actual preview hosting and public release stay separate.
+
 ## 2026-12-25 — local project catalogue CMS domain foundation
 
 - Added a provider-independent in-memory project catalogue, seeded directly from canonical project/case/screen modules (3 projects and 7 audited variants). It is **not** an exposed admin route, authentication implementation or replacement for current public content.
