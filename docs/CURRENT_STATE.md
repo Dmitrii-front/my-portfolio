@@ -1,5 +1,13 @@
 # Current State
 
+## 2026-12-25 — local project catalogue CMS domain foundation
+
+- Added a provider-independent in-memory project catalogue, seeded directly from canonical project/case/screen modules (3 projects and 7 audited variants). It is **not** an exposed admin route, authentication implementation or replacement for current public content.
+- Draft save is separate from owner-only publication. Trusted actor roles, revision/version checks, stable slugs, draft ordering/featured flags, owner-only archive, bilingual/approved-media validation, immutable snapshots with rollback and test-only audit metadata are covered. Unknown nested public fields are rejected. No database, account, external deployment, data change or paid service.
+- Fresh `npm run check`: 93 files linted, strict types, 46 tests (11 new domain tests), production build 23 routes. Physical Mac/Safari and normal browser QA remain open; temporary cloud browser repeat underway. No WorkHub/Obsidian sync claimed because Mac is offline.
+- Next: isolated closed synthetic editor and verified server adapter, persistent transactional schema/auth (including MFA), scoped credentials, diff/audit, new-media approval and public read adapter; then analytics, SEO, private preview and release approval. Public readers continue using frozen canonical content until that integration is tested.
+
+
 ## 2026-12-24 — integrated completion candidate
 
 - Original sculptural Product Hub was recovered from the retained private patch, SHA-256 verified, and applied cleanly to cb68be9. The separate Mac reconstruction is preserved, not merged or overwritten. Public main and live deployment unchanged.

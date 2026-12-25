@@ -15,7 +15,8 @@ Owner request, 24 Dec 2026: continue independently wherever owner participation 
 
 ## C — managed platform and release
 - [x] Draft CMS foundation architecture and acceptance contract in CMS_FOUNDATION_2026-12-24.md; no live provider connected.
-- [ ] Local/synthetic CMS: single canonical data model, role/permission boundary, owner authentication, CRUD, ordering and featured status, EN/RU, verified media, preview, drafts and explicit publication. Preserve last validated published version, backup/rollback; do not connect production data prematurely.
+- [x] Local CMS project domain foundation: canonical seed, structural publishing guards, revision checks, owner/agent restrictions, immutable published snapshot and tested rollback.
+- [ ] Local/synthetic CMS editor and persistence integration: single canonical data model, role/permission boundary, owner authentication, CRUD, ordering and featured status, EN/RU, verified media, preview, drafts and explicit publication. Preserve last validated published version, backup/rollback; do not connect production data prematurely.
 - [ ] Scoped AI draft API and audit trail; privacy-conscious analytics adapter and tested event funnel. No autonomous publication/deletion/secret edits; no personal or payment data in analytics.
 - [ ] Finish SEO and security checks, physical device/Safari, deployment fit and preview access. Public cutover/domain/paid costs only after explicit owner approval.
 - [ ] Future Telegram bot and local payments remain backlog; do not delay the public-ready portfolio.
