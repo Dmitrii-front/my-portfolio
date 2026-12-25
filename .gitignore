@@ -25,3 +25,9 @@ npm-debug.log*
 .DS_Store
 .idea/
 .vscode/
+
+# Local Cloudflare Workers preview output (never publish these files)
+/.open-next/
+/.wrangler/
+.dev.vars
+.dev.vars.*
